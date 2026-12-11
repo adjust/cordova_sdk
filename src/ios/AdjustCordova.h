@@ -56,6 +56,9 @@
 - (void)enableCoppaComplianceInDelay:(CDVInvokedUrlCommand *)command;
 - (void)disableCoppaComplianceInDelay:(CDVInvokedUrlCommand *)command;
 - (void)setExternalDeviceIdInDelay:(CDVInvokedUrlCommand *)command;
+- (void)setExternalUserId:(CDVInvokedUrlCommand *)command;
+- (void)getExternalUserId:(CDVInvokedUrlCommand *)command;
+- (void)removeExternalUserId:(CDVInvokedUrlCommand *)command;
 // ios only
 - (void)setSkanUpdatedCallback:(CDVInvokedUrlCommand *)command;
 - (void)getIdfa:(CDVInvokedUrlCommand *)command;

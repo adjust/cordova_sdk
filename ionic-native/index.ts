@@ -1120,4 +1120,28 @@ export class Adjust extends AwesomeCordovaNativePlugin {
    */
   @Cordova({ sync: true })
   setExternalDeviceIdInDelay(externalDeviceId: string): void {}
+
+  /**
+   * This method allows you to set a custom unique user ID, which is sent with every package until it is removed
+   *
+   * @param {string} externalUserId External user ID value
+   */
+  @Cordova({ sync: true })
+  setExternalUserId(externalUserId: string): void {}
+
+  /**
+   * This method allows you to get the external user ID
+   *
+   * @returns {Promise<string | null>} Returns a promise with the external user ID, or null if it was never set or was removed
+   */
+  @Cordova()
+  getExternalUserId(): Promise<string | null> {
+    return;
+  }
+
+  /**
+   * This method removes the external user ID
+   */
+  @Cordova({ sync: true })
+  removeExternalUserId(): void {}
 }

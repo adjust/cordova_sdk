@@ -126,6 +126,9 @@ AdjustCommandExecutor.prototype.executeCommand = function(command, idx) {
         case 'coppaComplianceInDelay' : this.coppaComplianceInDelay(command.params); break;
         case 'playStoreKidsComplianceInDelay' : this.playStoreKidsComplianceInDelay(command.params); break;
         case 'externalDeviceIdInDelay' : this.externalDeviceIdInDelay(command.params); break;
+        case 'setExternalUserId' : this.setExternalUserId(command.params); break;
+        case 'removeExternalUserId' : this.removeExternalUserId(command.params); break;
+        case 'externalUserIdGetter' : this.externalUserIdGetter(command.params); break;
     }
 
     this.nextToSendCounter++;
@@ -1112,6 +1115,31 @@ AdjustCommandExecutor.prototype.playStoreKidsComplianceInDelay = function(params
 AdjustCommandExecutor.prototype.externalDeviceIdInDelay = function(params) {
     var externalDeviceId = getFirstParameterValue(params, 'externalDeviceId');
     Adjust.setExternalDeviceIdInDelay(externalDeviceId);
+};
+
+AdjustCommandExecutor.prototype.setExternalUserId = function(params) {
+    var externalUserId = getFirstParameterValue(params, 'externalUserId');
+    Adjust.setExternalUserId(externalUserId);
+};
+
+AdjustCommandExecutor.prototype.removeExternalUserId = function(params) {
+    Adjust.removeExternalUserId();
+};
+
+AdjustCommandExecutor.prototype.externalUserIdGetter = function(params) {
+    var testCallbackId = getFirstParameterValue(params, 'testCallbackId');
+    var _this = this;
+    Adjust.getExternalUserId(function(externalUserId) {
+        if (externalUserId != null) {
+            AdjustTest.addInfoToSend('external_user_id', externalUserId);
+        } else {
+            AdjustTest.addInfoToSend('external_user_id', device.platform === 'iOS' ? 'nil' : 'null');
+        }
+        if (testCallbackId) {
+            AdjustTest.addInfoToSend('test_callback_id', testCallbackId);
+        }
+        AdjustTest.sendInfoToServer(_this.extraPath);
+    });
 };
 
 AdjustCommandExecutor.prototype.adidGetter = function(params) {
