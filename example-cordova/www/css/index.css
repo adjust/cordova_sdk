@@ -1,12 +1,8 @@
-/* Same look as the Ionic example app: a title bar with a soft shadow above a plain list of rows. */
+/* same look as the example apps of the other Adjust SDKs: a navy screen with a title bar, a short intro and white buttons grouped in sections */
 
 :root {
-    --background: #ffffff;
-    --text: #000000;
-    --title: #424242;
-    --border: rgba(0, 0, 0, 0.13);
-    --pressed: rgba(0, 0, 0, 0.08);
-    --toolbar-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
+    --navy: #1B2951;
+    --navy-light: #2A3A5C;
 
     /* room to leave for notches and system bars */
     --inset-top: env(safe-area-inset-top, 0px);
@@ -28,10 +24,15 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+html {
+    background: var(--navy-light);
+}
+
 body {
+    min-height: 100vh;
     margin: 0;
-    background: var(--background);
-    color: var(--text);
+    background: linear-gradient(var(--navy), var(--navy-light));
+    color: #ffffff;
     font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size: 16px;
     -webkit-touch-callout: none;    /* no callout on tap and hold */
@@ -46,48 +47,69 @@ body {
     z-index: 1;
     display: flex;
     align-items: center;
+    justify-content: center;
     height: calc(56px + var(--inset-top));
-    padding: var(--inset-top) calc(20px + var(--inset-right)) 0 calc(20px + var(--inset-left));
-    background: var(--background);
-    box-shadow: var(--toolbar-shadow);
+    padding-top: var(--inset-top);
+    background: var(--navy);
 }
 
-.title {
+.toolbar-title {
     margin: 0;
-    color: var(--title);
     font-size: 20px;
-    font-weight: 500;
-    letter-spacing: 0.0125em;
+    font-weight: 600;
 }
 
 .content {
-    padding: 16px calc(16px + var(--inset-right)) calc(16px + var(--inset-bottom)) calc(16px + var(--inset-left));
+    padding: 20px calc(20px + var(--inset-right)) calc(40px + var(--inset-bottom)) calc(20px + var(--inset-left));
+}
+
+.app-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin: 20px auto 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 40px;
+}
+
+.title {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.description {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 22px;
+    text-align: center;
+}
+
+.section {
+    margin: 32px 0 16px;
+    font-size: 20px;
+    font-weight: 600;
 }
 
 .item {
-    position: relative;
     display: block;
     width: 100%;
-    min-height: 48px;
-    margin: 0;
-    padding: 0 0 0 16px;
+    height: 56px;
+    margin: 0 0 12px;
+    padding: 0 16px;
     border: 0;
-    background: transparent;
-    color: inherit;
+    border-radius: 28px;
+    background: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    color: var(--navy);
     font: inherit;
-    text-align: left;
-}
-
-/* the divider starts where the text starts */
-.item::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 16px;
-    border-bottom: 1px solid var(--border);
+    font-weight: 600;
 }
 
 .item:active {
-    background: var(--pressed);
+    background: #d6dbe8;
 }
