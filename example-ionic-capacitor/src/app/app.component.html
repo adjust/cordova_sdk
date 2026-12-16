@@ -1,23 +1,31 @@
 <ion-app>
-  <ion-header>
-    <ion-toolbar>
-      <ion-title>Ionic Capacitor Example</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-content>
+    <div class="screen">
+      <header class="toolbar">
+        <h1 class="toolbar-title">Adjust Example</h1>
+      </header>
+      <main class="content">
+        <div class="app-icon">&#128202;</div>
+        <h2 class="title">Adjust SDK Demo</h2>
+        <p class="description">Explore the full functionality of the Adjust SDK<br />with this example application</p>
 
-  <ion-content class="ion-padding">
-    <ion-list>
-      <ion-item button (click)="trackSimpleEvent()">Track Simple Event</ion-item>
-      <ion-item button (click)="trackRevenueEvent()">Track Revenue Event</ion-item>
-      <ion-item button (click)="trackCallbackEvent()">Track Callback Event</ion-item>
-      <ion-item button (click)="trackPartnerEvent()">Track Partner Event</ion-item>
-      <ion-item button (click)="enableOfflineMode()">Enable offline mode</ion-item>
-      <ion-item button (click)="disableOfflineMode()">Disable offline mode</ion-item>
-      <ion-item button (click)="enableSdk()">Enable SDK</ion-item>
-      <ion-item button (click)="disableSdk()">Disable SDK</ion-item>
-      <ion-item button (click)="isSdkEnabled()">Is SDK enabled?</ion-item>
-      <ion-item button (click)="getIds()">Get IDs</ion-item>
-      <ion-item button (click)="getSdkVersion()">Get SDK Version</ion-item>
-    </ion-list>
+        <h3 class="section">Event Tracking</h3>
+        <button class="item" (click)="trackSimpleEvent()">Track Simple Event</button>
+        <button class="item" (click)="trackRevenueEvent()">Track Revenue Event</button>
+        <button class="item" (click)="trackCallbackEvent()">Track Callback Event</button>
+        <button class="item" (click)="trackPartnerEvent()">Track Partner Event</button>
+
+        <h3 class="section">Device Information</h3>
+        <button class="item" (click)="getIds()">Get IDs</button>
+        <button class="item" (click)="getSdkVersion()">Get SDK Version</button>
+
+        <h3 class="section">SDK Control</h3>
+        <button class="item" (click)="enableOfflineMode()">Enable Offline Mode</button>
+        <button class="item" (click)="disableOfflineMode()">Disable Offline Mode</button>
+        <button class="item" (click)="enableSdk()">Enable SDK</button>
+        <button class="item" (click)="disableSdk()">Disable SDK</button>
+        <button class="item" (click)="isSdkEnabled()">Is SDK Enabled?</button>
+      </main>
+    </div>
   </ion-content>
 </ion-app>

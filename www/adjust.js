@@ -233,6 +233,22 @@ var Adjust = {
         callCordova('setExternalDeviceIdInDelay', externalDeviceId);
     },
 
+    setExternalUserId: function(externalUserId) {
+        if (typeof externalUserId !== 'string') {
+            console.log("[Adjust] External user ID is not of type string");
+            return;
+        }
+        callCordova('setExternalUserId', externalUserId);
+    },
+
+    getExternalUserId: function(callback) {
+        callCordovaCallback('getExternalUserId', callback);
+    },
+
+    removeExternalUserId: function() {
+        callCordova('removeExternalUserId');
+    },
+
     isEnabled: function(callback) {
         callCordovaCallback('isEnabled', callback);
     },
@@ -321,7 +337,7 @@ var Adjust = {
     },
 
     getSdkPrefix: function () {
-        return 'cordova5.8.2';
+        return 'cordova5.9.0';
     },
 
     // ios only

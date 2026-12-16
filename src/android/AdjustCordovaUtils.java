@@ -137,6 +137,9 @@ public class AdjustCordovaUtils {
     public static final String COMMAND_ENABLE_COPPA_COMPLIANCE_IN_DELAY = "enableCoppaComplianceInDelay";
     public static final String COMMAND_DISABLE_COPPA_COMPLIANCE_IN_DELAY = "disableCoppaComplianceInDelay";
     public static final String COMMAND_SET_EXTERNAL_DEVICE_ID_IN_DELAY = "setExternalDeviceIdInDelay";
+    public static final String COMMAND_SET_EXTERNAL_USER_ID = "setExternalUserId";
+    public static final String COMMAND_GET_EXTERNAL_USER_ID = "getExternalUserId";
+    public static final String COMMAND_REMOVE_EXTERNAL_USER_ID = "removeExternalUserId";
     // android only
     public static final String COMMAND_GET_GOOGLE_AD_ID = "getGoogleAdId";
     public static final String COMMAND_GET_AMAZON_AD_ID = "getAmazonAdId";

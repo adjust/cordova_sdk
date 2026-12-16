@@ -14,7 +14,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/adjust/ios_sdk.git", exact: "5.8.2"),
+        .package(url: "https://github.com/adjust/ios_sdk.git", exact: "5.9.0"),
     ],
     targets: [
         .target(

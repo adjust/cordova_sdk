@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
-import { IonApp, IonContent, IonHeader, IonItem, IonList, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonApp, IonContent } from '@ionic/angular';
 import { Adjust, AdjustConfig, AdjustEnvironment, AdjustLogLevel, AdjustEvent } from '@awesome-cordova-plugins/adjust/ngx';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  imports: [IonApp, IonContent, IonHeader, IonItem, IonList, IonTitle, IonToolbar],
+  styleUrl: 'app.component.css',
+  imports: [IonApp, IonContent],
 })
 export class AppComponent {
   constructor(private adjust: Adjust) {

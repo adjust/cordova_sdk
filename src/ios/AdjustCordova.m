@@ -865,6 +865,27 @@
     [Adjust setExternalDeviceIdInDelay:externalDeviceId];
 }
 
+- (void)setExternalUserId:(CDVInvokedUrlCommand *)command {
+    NSString *externalUserId = [command argumentAtIndex:0 withDefault:nil];
+    if (!([self isFieldValid:externalUserId])) {
+        return;
+    }
+    [Adjust setExternalUserId:externalUserId];
+}
+
+- (void)getExternalUserId:(CDVInvokedUrlCommand *)command {
+    [Adjust externalUserIdWithCompletionHandler:^(NSString * _Nullable externalUserId) {
+        if (command.callbackId != nil) {
+            CDVPluginResult *pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK messageAsString:externalUserId];
+            [self.commandDelegate sendPluginResult:pluginResult callbackId:command.callbackId];
+        }
+    }];
+}
+
+- (void)removeExternalUserId:(CDVInvokedUrlCommand *)command {
+    [Adjust removeExternalUserId];
+}
+
 #pragma mark - iOS only
 
 - (void)setSkanUpdatedCallback:(CDVInvokedUrlCommand *)command {

@@ -1,0 +1,81 @@
+/* same look as the example apps of the other Adjust SDKs: a navy screen with a title bar, a short intro and white buttons grouped in sections */
+
+.screen {
+  min-height: 100%;
+  background: linear-gradient(#1b2951, #2a3a5c);
+  color: #ffffff;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(56px + var(--ion-safe-area-top, 0px));
+  padding-top: var(--ion-safe-area-top, 0px);
+  background: #1b2951;
+}
+
+.toolbar-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.content {
+  padding: 20px 20px calc(40px + var(--ion-safe-area-bottom, 0px));
+}
+
+.app-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 20px auto 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 40px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.description {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16px;
+  line-height: 22px;
+  text-align: center;
+}
+
+.section {
+  margin: 32px 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin: 0 0 12px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  color: #1b2951;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.item:active {
+  background: #d6dbe8;
+}

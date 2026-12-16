@@ -159,6 +159,13 @@ public class AdjustCordova extends CordovaPlugin implements
         } else if (action.equals(COMMAND_SET_EXTERNAL_DEVICE_ID_IN_DELAY)) {
             final String externalDeviceId = args.getString(0);
             Adjust.setExternalDeviceIdInDelay(externalDeviceId);
+        } else if (action.equals(COMMAND_SET_EXTERNAL_USER_ID)) {
+            final String externalUserId = args.getString(0);
+            Adjust.setExternalUserId(externalUserId, this.cordova.getActivity().getApplicationContext());
+        } else if (action.equals(COMMAND_GET_EXTERNAL_USER_ID)) {
+            executeGetExternalUserId(callbackContext);
+        } else if (action.equals(COMMAND_REMOVE_EXTERNAL_USER_ID)) {
+            Adjust.removeExternalUserId(this.cordova.getActivity().getApplicationContext());
         } else if (action.equals(COMMAND_SET_TEST_OPTIONS)) {
             executeSetTestOptions(args);
         } else if (action.equals(COMMAND_TEARDOWN)) {
@@ -828,6 +835,19 @@ public class AdjustCordova extends CordovaPlugin implements
                 if (callbackContext != null) {
                     String uriS = (uri != null) ? uri.toString() : null;
                     PluginResult pluginResult = new PluginResult(Status.OK, uriS);
+                    pluginResult.setKeepCallback(true);
+                    callbackContext.sendPluginResult(pluginResult);
+                }
+            }
+        });
+    }
+
+    private void executeGetExternalUserId(final CallbackContext callbackContext) {
+        Adjust.getExternalUserId(this.cordova.getActivity().getApplicationContext(), new OnExternalUserIdReadListener() {
+            @Override
+            public void onExternalUserIdRead(String externalUserId) {
+                if (callbackContext != null) {
+                    PluginResult pluginResult = new PluginResult(Status.OK, externalUserId);
                     pluginResult.setKeepCallback(true);
                     callbackContext.sendPluginResult(pluginResult);
                 }

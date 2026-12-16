@@ -8,12 +8,12 @@ function handleOpenURL(url) {
 
 var app = {
     initialize: function() {
+        // lets the stylesheet tell the platforms apart, see the safe area notes in index.css
+        document.documentElement.classList.add(cordova.platformId);
         document.addEventListener('deviceready', this.onDeviceReady.bind(this), false);
     },
 
     onDeviceReady: function() {
-        this.receivedEvent('deviceready');
-
         Adjust.getSdkVersion(function(sdkVersion) {
             var urlOverwrite = "";
             var ipAddress = "192.168.21.203";
@@ -23,6 +23,11 @@ var app = {
                 urlOverwrite = "http://" + ipAddress + ":8080";
             }
             var controlUrl = "ws://" + ipAddress + ":1987";
+
+            document.getElementById('platform').textContent = device.platform;
+            document.getElementById('testUrl').textContent = urlOverwrite;
+            document.getElementById('controlUrl').textContent = controlUrl;
+            document.getElementById('status').textContent = 'Test session is running';
 
             var commandExecutor = new CommandExecutor(urlOverwrite);
             // AdjustTest.addTestDirectory('purchase-verification');
@@ -43,14 +48,6 @@ var app = {
         Adjust.processDeeplink(eventData.url);
     },
 
-    receivedEvent: function(id) {
-        var parentElement = document.getElementById(id);
-        var listeningElement = parentElement.querySelector('.listening');
-        var receivedElement = parentElement.querySelector('.received');
-        listeningElement.setAttribute('style', 'display:none;');
-        receivedElement.setAttribute('style', 'display:block;');
-        console.log('Received Event: ' + id);
-    }
 };
 
 app.initialize();

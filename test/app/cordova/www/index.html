@@ -31,18 +31,25 @@
         <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
         <meta name="format-detection" content="telephone=no">
         <meta name="msapplication-tap-highlight" content="no">
-        <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width">
+        <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, viewport-fit=cover">
         <link rel="stylesheet" type="text/css" href="css/index.css">
-        <title>Hello World</title>
+        <title>Adjust Test App</title>
     </head>
     <body>
-        <div class="app">
-            <h1>Apache Cordova</h1>
-            <div id="deviceready" class="blink">
-                <p class="event listening">Connecting to Device</p>
-                <p class="event received">Device is Ready</p>
+        <header class="toolbar">
+            <h1 class="toolbar-title">Adjust Test App</h1>
+        </header>
+        <main class="content">
+            <div class="app-icon">&#129514;</div>
+            <h2 class="title">Test Session</h2>
+            <p id="status" class="description">Waiting for the device to be ready...</p>
+            <div class="info-card">
+                <p class="info-title">Connection Info</p>
+                <p class="info-row"><span class="info-label">Platform:</span><span id="platform" class="info-value"></span></p>
+                <p class="info-row"><span class="info-label">Test URL:</span><span id="testUrl" class="info-value"></span></p>
+                <p class="info-row"><span class="info-label">Control URL:</span><span id="controlUrl" class="info-value"></span></p>
             </div>
-        </div>
+        </main>
         <script type="text/javascript" src="cordova.js"></script>
         <script type="text/javascript" src="js/index.js"></script>
         <script type="text/javascript" src="js/command_executor.js"></script>
