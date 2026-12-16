@@ -161,7 +161,7 @@ public class AdjustCordova extends CordovaPlugin implements
             Adjust.setExternalDeviceIdInDelay(externalDeviceId);
         } else if (action.equals(COMMAND_SET_EXTERNAL_USER_ID)) {
             final String externalUserId = args.getString(0);
-            Adjust.setExternalUserId(this.cordova.getActivity().getApplicationContext(), externalUserId);
+            Adjust.setExternalUserId(externalUserId, this.cordova.getActivity().getApplicationContext());
         } else if (action.equals(COMMAND_GET_EXTERNAL_USER_ID)) {
             executeGetExternalUserId(callbackContext);
         } else if (action.equals(COMMAND_REMOVE_EXTERNAL_USER_ID)) {
