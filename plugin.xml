@@ -79,7 +79,7 @@
         <source-file src="src/android/AdjustCordova.java" target-dir="src/com/adjust/sdk" />
         <source-file src="src/android/AdjustCordovaUtils.java" target-dir="src/com/adjust/sdk" />
 
-        <framework src="com.adjust.sdk:adjust-android:5.8.1"/>
+        <framework src="com.adjust.sdk:adjust-android:5.9.0"/>
         <framework src="com.google.android.gms:play-services-ads-identifier:18.2.0" />
         <framework src="com.android.installreferrer:installreferrer:2.2" />
     </platform>
@@ -104,7 +104,7 @@
                 <source url="https://cdn.cocoapods.org/"/>
             </config>
             <pods>
-                <pod name="Adjust" spec="5.8.2" nospm="true" />
+                <pod name="Adjust" git="https://github.com/adjust/ios_sdk.git" tag="v5.9.0" nospm="true" />
             </pods>
         </podspec>
 
