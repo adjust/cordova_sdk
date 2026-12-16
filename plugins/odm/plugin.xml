@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
     id="com.adjust.sdk.odm"
-    version="5.8.2">
+    version="5.9.0">
 
     <name>AdjustGoogleOdm</name>
     <description>Google On-Device Measurement (ODM) support for the Adjust Cordova plugin</description>

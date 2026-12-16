@@ -337,7 +337,7 @@ var Adjust = {
     },
 
     getSdkPrefix: function () {
-        return 'cordova5.8.2';
+        return 'cordova5.9.0';
     },
 
     // ios only
