@@ -1,3 +1,16 @@
+### Version 5.9.0 (16th December 2026)
+#### Added
+- Added support for external user ID, a custom value that you can assign to a user. You can set, read and remove it by calling the `setExternalUserId`, `getExternalUserId` and `removeExternalUserId` methods of the `Adjust` API.
+
+#### Changed
+- CocoaPods trunk is read-only since 2nd December 2026, so the Adjust iOS SDK `5.9.0` is not published there. Apps that still use CocoaPods (`cordova-ios` older than 8.0.0, or Capacitor in CocoaPods mode) now get the native iOS SDK from its [GitHub repository](https://github.com/adjust/ios_sdk). You don't need to change anything in your app.
+
+#### Native SDKs
+- [iOS@v5.9.0][ios_sdk_v5.9.0]
+- [Android@v5.9.0][android_sdk_v5.9.0]
+
+---
+
 ### Version 5.8.2 (26th November 2026)
 #### Added
 - Added Swift Package Manager support on iOS. With cordova-ios 8.0.0 or later and Capacitor 8.3.2 or later, the native iOS SDK is installed with Swift Package Manager, older versions keep using CocoaPods.
@@ -902,6 +915,7 @@ In case you were using beta version of the SDK v5, please switch to the official
 [ios_sdk_v5.8.0]: https://github.com/adjust/ios_sdk/tree/v5.8.0
 [ios_sdk_v5.8.1]: https://github.com/adjust/ios_sdk/tree/v5.8.1
 [ios_sdk_v5.8.2]: https://github.com/adjust/ios_sdk/tree/v5.8.2
+[ios_sdk_v5.9.0]: https://github.com/adjust/ios_sdk/tree/v5.9.0
 
 [android_sdk_v3.5.0]: https://github.com/adjust/android_sdk/tree/v3.5.0
 [android_sdk_v4.1.0]: https://github.com/adjust/android_sdk/tree/v4.1.0
@@ -948,3 +962,4 @@ In case you were using beta version of the SDK v5, please switch to the official
 [android_sdk_v5.6.1]: https://github.com/adjust/android_sdk/tree/v5.6.1
 [android_sdk_v5.8.0]: https://github.com/adjust/android_sdk/tree/v5.8.0
 [android_sdk_v5.8.1]: https://github.com/adjust/android_sdk/tree/v5.8.1
+[android_sdk_v5.9.0]: https://github.com/adjust/android_sdk/tree/v5.9.0
